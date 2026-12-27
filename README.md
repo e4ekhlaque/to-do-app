@@ -1,20 +1,34 @@
-# React + Vite
+# To-Do App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack task manager built with React, Express, and MongoDB.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js
+- MongoDB (local or hosted)
 
-## React Compiler
+## Frontend
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From the repository root, create a local environment file and start Vite:
 
-## Expanding the ESLint configuration
+```powershell
+Copy-Item .env.example .env
+npm install
+npm run dev
+```
 
-# If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Set `VITE_API_TODO` in `.env` to the backend URL.
 
-# to-do-app
+## Backend
 
-A full stack To-Do Application for beginner
+From `to-do backend`, create its local environment file and start the API:
+
+```powershell
+Copy-Item .env.example .env
+npm install
+npm start
+```
+
+Set `MONGO_URI` and a strong `JWT_SECRET`. Configure `CLIENT_URL` for the frontend. `RESEND_API_KEY` is needed for password-reset email delivery.
+
+Do not commit either `.env` file. Use the `.env.example` files as templates.
